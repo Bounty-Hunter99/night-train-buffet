@@ -35,18 +35,18 @@ const SUSPECTS=[
 // type -> suspect index (before per-carriage rotation)
 const TYPE_SUSPECT={VANISHED:3,TINTED:2,TURNED:1,COUNTED:0,SWAPPED:0,MIRRORED:1};
 const DIFFS=[
- {id:'moon',   type:'MIRRORED', name:'the moon turned crescent',      px:.245,py:.20,r:40},
- {id:'lamp',   type:'VANISHED', name:'a lamp went dark',              px:.095,py:.17,r:36},
+ {id:'moon',   type:'MIRRORED', name:'the moon turned crescent',      px:0.245,py:0.2,r:40},
+ {id:'lamp',   type:'VANISHED', name:'a lamp went dark',              px:0.095,py:0.16,r:36},
  {id:'clock',  type:'TURNED',   name:'the clock jumped to ten past',  px:.52, py:.18,r:42},
- {id:'menu',   type:'SWAPPED',  name:'the menu flipped to CLOSED',    px:.845,py:.20,r:46},
- {id:'bottles',type:'COUNTED',  name:'a bottle left the shelf',       px:.70, py:.38,r:40},
- {id:'teapot', type:'TINTED',   name:'the teapot turned teal',        px:.28, py:.62,r:44},
- {id:'hat',    type:'VANISHED', name:"the waiter's hat vanished",     px:.585,py:.35,r:42},
- {id:'cherry', type:'VANISHED', name:'the cherry vanished',           px:.72, py:.57,r:40},
- {id:'cat',    type:'SWAPPED',  name:'the cat changed ends',          px:.875,py:.64,r:46},
- {id:'cup',    type:'COUNTED',  name:'a third cup appeared',          px:.43, py:.73,r:36},
- {id:'plant',  type:'TINTED',   name:'the flower turned blue',        px:.075,py:.60,r:40},
- {id:'stool',  type:'TINTED',   name:'a stool cushion turned plum',   px:.80, py:.88,r:38}];
+ {id:'menu',   type:'SWAPPED',  name:'the menu flipped to CLOSED',    px:0.845,py:0.255,r:46},
+ {id:'bottles',type:'COUNTED',  name:'a bottle left the shelf',       px:0.822, py:0.405,r:38},
+ {id:'teapot', type:'TINTED',   name:'the teapot turned teal',        px:0.28, py:0.648,r:44},
+ {id:'hat',    type:'VANISHED', name:"the waiter's hat vanished",     px:0.585,py:0.265,r:40},
+ {id:'cherry', type:'VANISHED', name:'the cherry vanished',           px:0.72, py:0.44,r:38},
+ {id:'cat',    type:'SWAPPED',  name:'the cat changed ends',          px:0.865,py:0.656,r:46},
+ {id:'cup',    type:'COUNTED',  name:'a third cup appeared',          px:0.43, py:0.685,r:36},
+ {id:'plant',  type:'TINTED',   name:'the flower turned blue',        px:0.075,py:0.565,r:40},
+ {id:'stool',  type:'TINTED',   name:'a stool cushion turned plum',   px:0.8, py:0.898,r:38}];
 const LIGHTS=["DAYLIGHT","AMBER LANTERN","MOONLIGHT"];
 let car=0,found=new Set(),score=0,streak=0,mistakes=0,hints=3,light=0;
 let t0=Date.now(),toast='',lens=true,mouse=null,paused=false,sound=true,flash=null;
@@ -276,7 +276,7 @@ function waiter(P,c,alt){
 }
 function cat(P,alt){
  const X=f=>P.x+f*P.w,Y=f=>P.y+f*P.h,u=P.w/614*.95;
- const cx=X(alt?.845:.885),cy=Y(.655),dir=alt?-1:1; // diff: changed ends
+ const cx=X(.865),cy=Y(.656),dir=alt?-1:1; // diff: changed ends
  shadow(cx,cy+26*u,48*u,10*u,.4);
  x.strokeStyle='#d97e2e';x.lineCap='round';x.lineWidth=12*u;x.beginPath();
  x.moveTo(cx-dir*40*u,cy+8*u);x.quadraticCurveTo(cx-dir*74*u,cy-16*u,cx-dir*60*u,cy-52*u);x.stroke();
