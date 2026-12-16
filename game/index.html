@@ -35,8 +35,8 @@ const SUSPECTS=[
 // type -> suspect index (before per-carriage rotation)
 const TYPE_SUSPECT={VANISHED:3,TINTED:2,TURNED:1,COUNTED:0,SWAPPED:0,MIRRORED:1};
 const DIFFS=[
- {id:'moon',   type:'MIRRORED', name:'the moon turned crescent',      px:0.245,py:0.2,r:40},
- {id:'lamp',   type:'VANISHED', name:'a lamp went dark',              px:0.095,py:0.16,r:36},
+ {id:'moon',   type:'MIRRORED', name:'the moon turned crescent',      px:0.245,py:0.235,r:40},
+ {id:'lamp',   type:'VANISHED', name:'a lamp went dark',              px:0.095,py:0.20,r:36},
  {id:'clock',  type:'TURNED',   name:'the clock jumped to ten past',  px:.52, py:.18,r:42},
  {id:'menu',   type:'SWAPPED',  name:'the menu flipped to CLOSED',    px:0.845,py:0.255,r:46},
  {id:'bottles',type:'COUNTED',  name:'a bottle left the shelf',       px:0.822, py:0.405,r:38},
@@ -176,8 +176,8 @@ function windowUnit(P,c,alt,fx,fw){
 function shade(hex,amt){const n=parseInt(hex.slice(1),16);
  const f=v=>Math.max(0,Math.min(255,v+amt));
  return `rgb(${f(n>>16)},${f(n>>8&255)},${f(n&255)})`}
-function lamp(P,c,fx,on){
- const X=f=>P.x+f*P.w,Y=f=>P.y+f*P.h,u=P.w/614,lx=X(fx);
+function lamp(P,c,fx,on,dy=0){
+ const X=f=>P.x+f*P.w,Y=f=>P.y+(f+dy)*P.h,u=P.w/614,lx=X(fx);
  x.strokeStyle='#6e4c1c';x.lineWidth=3*u;x.beginPath();x.moveTo(lx,P.y);x.lineTo(lx,Y(.105));x.stroke();
  if(on){const g=x.createRadialGradient(lx,Y(.185),4,lx,Y(.185),92*u);
   g.addColorStop(0,'rgba(255,216,140,.80)');g.addColorStop(.5,'rgba(255,190,100,.22)');g.addColorStop(1,'rgba(255,190,100,0)');
@@ -330,7 +330,7 @@ function scene(P,alt){
  const c=CARS[car],X=f=>P.x+f*P.w,Y=f=>P.y+f*P.h,u=P.w/614;
  x.save();rr(P.x,P.y,P.w,P.h,16);x.clip();
  // night sky + distant rooftops framing the dollhouse
- grad(P.x,P.y,P.w,P.h,shade(c.sky,18),'#14102a');
+ grad(P.x,P.y,P.w,P.h,'#3a4a7e','#241a44');
  const sr=rng(41);for(let i=0;i<80;i++)circ(P.x+sr()*P.w,P.y+sr()*P.h*.5,sr()*1.6+.5,`rgba(255,240,200,${.3+sr()*.6})`);
  x.fillStyle='rgba(20,24,52,.85)';
  for(let i=0;i<7;i++){const bx=X(i*.15-.03),bh=(40+((i*47)%70))*u;
@@ -375,35 +375,25 @@ function scene(P,alt){
   // skirting + picture rail
   x.fillStyle='rgba(0,0,0,.28)';x.fillRect(X(fx),Y(fy+fh)-8*u,fw*P.w,8*u);
   brass(X(fx),Y(fy)+4*u,fw*P.w,3*u)};
- room(.045,.185,.305,.145,c.cur,'dots');
- room(.36,.185,.305,.145,c.wall,'diamond');
- room(.675,.185,.28,.145,shade(c.cur,-12),'stripe');
- room(.045,.345,.255,.235,shade(c.wall,30),'stripe');
- room(.31,.345,.345,.235,c.cur,'diamond');
- room(.665,.345,.29,.235,c.wall,'dots');
- room(.045,.595,.415,.235,c.wall,'diamond');
- room(.47,.595,.485,.235,shade(c.cur,22),'stripe');
+ // v10: each room its own bright palette (Grand Pigeon lesson) — readable at a glance
+ room(.045,.185,.305,.145,'#e8a87a','dots');
+ room(.36,.185,.305,.145,'#9fd8c0','diamond');
+ room(.675,.185,.28,.145,'#c8b8e8','stripe');
+ room(.045,.345,.255,.235,'#f0d9a8','stripe');
+ room(.31,.345,.345,.235,'#e8a8b8','diamond');
+ room(.665,.345,.29,.235,'#a8d0e8','dots');
+ room(.045,.595,.415,.235,'#f2e2b0','diamond');
+ room(.47,.595,.485,.235,'#b8e0d0','stripe');
  // floor slabs with front edge (dollhouse shelves)
  [.33,.58,.83].forEach(f=>{wood(hx,Y(f),hw,20*u,'#8a5f34','#4a2e16');brass(hx,Y(f),hw,3.5*u)});
  wood(hx,Y(.965),hw,17*u,'#6a4526','#38220f');
- // partitions with arched doorways
- const part=(fx,fy,fh)=>{x.fillStyle=shade(c.wall2,-8);x.fillRect(X(fx)-5*u,Y(fy),10*u,fh*P.h);
-  x.strokeStyle='#c89858';x.lineWidth=2*u;x.strokeRect(X(fx)-5*u,Y(fy),10*u,fh*P.h);
-  x.fillStyle='rgba(12,8,20,.55)';x.beginPath();
-  x.moveTo(X(fx)-16*u,Y(fy+fh));x.lineTo(X(fx)-16*u,Y(fy+fh*.42));
-  x.arc(X(fx),Y(fy+fh*.42),16*u,Math.PI,0);x.lineTo(X(fx)+16*u,Y(fy+fh));x.closePath();x.fill();
-  x.strokeStyle='rgba(232,200,122,.7)';x.stroke()};
+ // v10: slim partitions only — dark arch ovals hid the rooms behind them
+ const part=(fx,fy,fh)=>{x.fillStyle='#4a3428';x.fillRect(X(fx)-4*u,Y(fy),8*u,fh*P.h);
+  x.strokeStyle='#c89858';x.lineWidth=1.8*u;x.strokeRect(X(fx)-4*u,Y(fy),8*u,fh*P.h)};
  part(.355,.185,.145);part(.67,.185,.145);part(.305,.345,.235);part(.66,.345,.235);part(.465,.595,.235);
- // staircase middle->ground (left) + attic ladder (right)
- x.fillStyle='#7a5230';
- for(let i=0;i<7;i++)x.fillRect(X(.055+i*.032),Y(.58-i*.033),30*u,9*u);
- x.strokeStyle='#c89858';x.lineWidth=4*u;x.beginPath();x.moveTo(X(.05),Y(.545));x.lineTo(X(.28),Y(.335));x.stroke();
- for(let i=0;i<6;i++){x.beginPath();x.moveTo(X(.07+i*.04),Y(.53-i*.036));x.lineTo(X(.07+i*.04),Y(.575-i*.036));x.stroke()}
- x.strokeStyle='#8a5f34';x.lineWidth=5*u;
- x.beginPath();x.moveTo(X(.925),Y(.33));x.lineTo(X(.925),Y(.58));x.moveTo(X(.955),Y(.33));x.lineTo(X(.955),Y(.58));x.stroke();
- for(let i=0;i<6;i++){x.beginPath();x.moveTo(X(.925),Y(.365+i*.04));x.lineTo(X(.955),Y(.365+i*.04));x.stroke()}
+ // v10 declutter: staircase/ladder removed — rooms breathe, diff objects read first
  // ---- ATTIC LEFT: round moon window (diff) + bed + lamp (diff) ----
- const mx=X(.245),my=Y(.20);
+ const mx=X(.245),my=Y(.235);
  let mg=x.createRadialGradient(mx,my,4,mx,my,62*u);
  mg.addColorStop(0,'rgba(245,230,184,.5)');mg.addColorStop(1,'rgba(245,230,184,0)');
  x.fillStyle=mg;x.beginPath();x.arc(mx,my,62*u,0,7);x.fill();
@@ -413,7 +403,7 @@ function scene(P,alt){
  if(alt)circ(mx+6*u,my-8*u,17*u,'#1c2a52');
  x.strokeStyle='rgba(200,152,88,.8)';x.lineWidth=3*u;
  x.beginPath();x.moveTo(mx-34*u,my);x.lineTo(mx+34*u,my);x.moveTo(mx,my-34*u);x.lineTo(mx,my+34*u);x.stroke();
- lamp(P,c,.095,!alt);
+ lamp(P,c,.095,!alt,.04);
  // bed with quilt + pillow + teddy
  shadow(X(.20),Y(.328),86*u,8*u,.4);
  wood(X(.075),Y(.255),26*u,74*u,'#6a4526','#3a2412');
@@ -426,7 +416,6 @@ function scene(P,alt){
  ell(X(.115),Y(.292),24*u,12*u,'#fff6e6');
  circ(X(.155),Y(.272),13*u,'#c89a6a');circ(X(.143),Y(.258),6*u,'#c89a6a');circ(X(.167),Y(.258),6*u,'#c89a6a');
  ell(X(.155),Y(.288),11*u,9*u,'#e8c8a0');circ(X(.150),Y(.270),2.2*u,'#2e2018');circ(X(.160),Y(.270),2.2*u,'#2e2018');
- miniFigure(X(.305),Y(.268),u*.72,suspects()[0],false);
  // ---- ATTIC CENTRE: big clock (diff) + desk + books ----
  const kx=X(.52),ky=Y(.18);shadow(kx,ky+44*u,44*u,8*u,.35);
  circ(kx,ky,43*u,'#5a3a1c');circ(kx,ky,38*u,'#f3e6c8');
@@ -465,7 +454,6 @@ function scene(P,alt){
  x.strokeStyle='rgba(243,217,160,.8)';x.lineWidth=3.5*u;
  [.25,.5,.75].forEach(f=>{x.beginPath();x.moveTo(trx+104*u*f,try2);x.lineTo(trx+104*u*f,try2+44*u);x.stroke()});
  circ(trx+52*u,try2+22*u,7*u,'#e8c87a');
- miniFigure(X(.905),Y(.268),u*.72,suspects()[2],true);
  // ---- MIDDLE LEFT: fireplace + sofa + portrait ----
  const fx=X(.145),fy=Y(.50);
  x.fillStyle='#6e3a2e';x.fillRect(fx-52*u,fy-78*u,104*u,104*u);
@@ -665,7 +653,7 @@ function scene(P,alt){
  x.fillStyle='rgba(0,0,0,.30)';
  for(let i=0;i<4;i++)for(let j=0;j<2;j++)circ(X(.79+i*.045),Y(.725+j*.03),3.4*u,'rgba(0,0,0,.35)');
  ell(X(.80),Y(.745),20*u,14*u,c.acc);
- x.save();x.translate(X(.86),Y(.66));x.scale(.78,.78);x.translate(-X(.86),-Y(.66));cat(P,alt);x.restore();
+ x.save();x.translate(X(.86),Y(.66));x.scale(.95,.95);x.translate(-X(.86),-Y(.66));cat(P,alt);x.restore();
  miniFigure(X(.665),Y(.75),u*.8,suspects()[0],true);
  // grandfather clock ground right wall
  wood(X(.935),Y(.60),34*u,112*u,'#6a4526','#3a2412');
@@ -709,10 +697,8 @@ function scene(P,alt){
  if(light===1){x.fillStyle='rgba(255,170,60,.15)';x.fillRect(P.x,P.y,P.w,P.h)}
  if(light===2){x.fillStyle='rgba(70,110,255,.19)';x.fillRect(P.x,P.y,P.w,P.h)}
  const vg=x.createRadialGradient(P.x+P.w/2,P.y+P.h/2,P.h*.34,P.x+P.w/2,P.y+P.h/2,P.w*.72);
- vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.30)');
+ vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.12)');
  x.fillStyle=vg;x.fillRect(P.x,P.y,P.w,P.h);
- const gr=rng(31);x.fillStyle='rgba(255,255,255,.05)';
- for(let i=0;i<240;i++)x.fillRect(P.x+gr()*P.w,P.y+gr()*P.h,1.6,1.6);
  x.restore();
  // gilt frame + label plaque
  x.strokeStyle='#c89858';x.lineWidth=5;rr(P.x-2,P.y-2,P.w+4,P.h+4,18);x.stroke();
@@ -722,14 +708,15 @@ function scene(P,alt){
  x.strokeStyle='#c89858';x.lineWidth=2;rr(P.x+14,P.y+10,252,30,15);x.stroke();
  circ(P.x+32,P.y+25,6,alt?'#7fe0d9':'#ffd94c');
  txt(label,P.x+46,P.y+31,14,'#f3e2b8','left');
+ // v10: smaller rings so the changed detail itself stays visible inside
  DIFFS.forEach((d,i)=>{if(!found.has(d.id))return;
-  const cx=P.x+d.px*P.w,cy=P.y+d.py*P.h,R=d.r*.66;
-  x.strokeStyle='rgba(0,0,0,.5)';x.lineWidth=7;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
-  x.strokeStyle='#ffd94c';x.lineWidth=4.2;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
-  circ(cx+R*.72,cy-R*.72,11,'#2e9a4a');
-  x.strokeStyle='#fff';x.lineWidth=1.8;x.beginPath();x.arc(cx+R*.72,cy-R*.72,11,0,7);x.stroke();
-  txt('✓',cx+R*.72,cy-R*.72+5,14,'#fff');
-  circ(cx-R*.72,cy-R*.72,10.5,'#241832');txt(String(i+1),cx-R*.72,cy-R*.72+4.5,12,'#ffd94c')});
+  const cx=P.x+d.px*P.w,cy=P.y+d.py*P.h,R=d.r*.52;
+  x.strokeStyle='rgba(0,0,0,.45)';x.lineWidth=6;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+  x.strokeStyle='#ffd94c';x.lineWidth=3.6;x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
+  circ(cx+R*.78,cy-R*.78,9.5,'#2e9a4a');
+  x.strokeStyle='#fff';x.lineWidth=1.6;x.beginPath();x.arc(cx+R*.78,cy-R*.78,9.5,0,7);x.stroke();
+  txt('✓',cx+R*.78,cy-R*.78+4.5,12,'#fff');
+  circ(cx-R*.78,cy-R*.78,9,'#241832');txt(String(i+1),cx-R*.78,cy-R*.78+4,11,'#ffd94c')});
  if(light>0){const kinds=light===1?['TINTED','SWAPPED']:['MIRRORED','TURNED'];
   DIFFS.forEach(d=>{if(found.has(d.id)||!kinds.includes(d.type))return;
    const cx=P.x+d.px*P.w,cy=P.y+d.py*P.h;
@@ -1103,17 +1090,17 @@ function metaStrip(){
  x.fillStyle='rgba(232,200,122,.05)';for(let i=0;i<40;i++)x.fillRect(i*32,y0,2,720-y0);
  brass(0,y0,1280,4);
  // conductor's log (left): named slips, two columns
- txt("CONDUCTOR'S LOG",24,y0+24,15,'#e8c87a','left');
- txt('every slip is a clue',24,y0+41,12,'#b89a6e','left',false);
+ txt("CONDUCTOR'S LOG",24,y0+25,17,'#e8c87a','left');
+ txt('every slip is a clue',24,y0+43,13,'#b89a6e','left',false);
  const list=DIFFS.map((d,i)=>({d,i})).filter(o=>found.has(o.d.id));
  if(!list.length)txt('No slips pinned yet — click either house.',24,y0+84,16,'#d8c8a8','left',false);
  list.slice(0,8).forEach((o,k)=>{
   const lx=24+(k>3?252:0),ly=y0+58+(k%4)*14;
   circ(lx+8,ly-5,8,'#2e9a4a');txt('✓',lx+8,ly,11,'#fff');
-  txt((o.i+1)+'. '+o.d.name,lx+22,ly,13.5,'#f3e8ce','left',false)});
+  txt((o.i+1)+'. '+o.d.name,lx+22,ly,15,'#f3e8ce','left',false)});
  if(toast)txt(toast,24,714,15,'#e8c87a','left');
  // slip kinds (middle): counts per type
- txt('SIX KINDS OF SLIP',548,y0+24,15,'#e8c87a','left');
+ txt('SIX KINDS OF SLIP',548,y0+25,17,'#e8c87a','left');
  TYPES.forEach((t,i)=>{
   const total=DIFFS.filter(d=>d.type===t).length;
   const got=DIFFS.filter(d=>d.type===t&&found.has(d.id)).length;
@@ -1129,7 +1116,7 @@ function metaStrip(){
   circ(rx,712,i===car?6.4:3.8,i===car?'#ffd94c':i<car?'#2e9a4a':'rgba(243,232,206,.30)');
   if(i===car)txt(String(i+1),rx,716,10,'#2a1808')}
  // suspects (right): portrait cards + clue pips, cleared get a red X
- txt('WHO SWAPPED THE BUFFET?',830,y0+24,15,'#e8c87a','left');
+ txt('WHO SWAPPED THE BUFFET?',830,y0+25,17,'#e8c87a','left');
  const counts=[0,1,2,3].map(clueCount),maxC=Math.max(...counts);
  suspects().forEach((sus,i)=>{
   const bx=830+i*112,by=y0+28,cleared=found.size>=9&&counts[i]===0;
@@ -1161,8 +1148,8 @@ function draw(){
  txt(left+' LEFT',640,50,38,'#fff6e0');
  txt(found.size+' OF 12 SLIPS PINNED',640,68,12,'#ffe2b8','center',false);
  // score pills
- [['SCORE',String(score),'#b85a2e'],['STREAK','×'+streak,'#1f8a5a'],
-  ['TIME',time,'#e8c87a'],['MISS',String(mistakes),'#c84a3a']].forEach((p,i)=>{
+ [['SCORE',String(score),'#ffb37a'],['STREAK','×'+streak,'#7fe0a8'],
+  ['TIME',time,'#e8c87a'],['MISS',String(mistakes),'#ff9a8a']].forEach((p,i)=>{
   const bx=784+i*122;rr(bx,8,114,46,13);x.fillStyle='rgba(243,232,206,.09)';x.fill();
   x.strokeStyle='rgba(255,220,160,.35)';x.lineWidth=1.8;rr(bx,8,114,46,13);x.stroke();
   txt(p[0],bx+57,26,11.5,'#b89a6e');txt(p[1],bx+57,50,23,p[2])});
@@ -1172,7 +1159,7 @@ function draw(){
   rr(784+i*98,58,92,22,11);x.fillStyle=b[1];x.fill();txt(b[0],830+i*98,73,13.5,'#241832')});
  LIGHTS.forEach((l,i)=>{const bx=336+i*58;
   rr(bx,58,54,22,11);x.fillStyle=i===light?'#ffd94c':'rgba(243,232,206,.14)';x.fill();
-  txt(['☀ Day','🪔 Amber','☾ Moon'][i],bx+27,73,11.5,i===light?'#2a1808':'#f3e8ce')});
+  txt(['DAY','AMBER','MOON'][i],bx+27,73,11.5,i===light?'#2a1808':'#f3e8ce')});
  scene(PA,false);scene(PB,true);
  // twin lens
  if(lens&&mouse){const P=mouse.x<640?PA:PB,Q=P===PA?PB:PA;
@@ -1227,7 +1214,8 @@ function preset(c2,ids,sc,st,li,msg){car=c2;ids.forEach(id=>found.add(id));
  score=sc;streak=st;light=li;toast=msg;t0=Date.now()-118000}
 if(shot==='chapter')preset(1,['teapot','moon','cat'],940,3,0,'✓ SWAPPED — the cat changed ends  +225');
 else if(shot==='lantern')preset(3,['lamp','clock','menu','cherry'],1610,4,2,'☾ Moonlight exposes MIRRORED + TURNED slips');
-else if(shot==='solved')preset(11,DIFFS.slice(0,11).map(d=>d.id),3980,11,1,'🪔 Amber light exposes TINTED + SWAPPED slips');
+else if(shot==='solved')preset(11,DIFFS.slice(0,11).map(d=>d.id),3980,11,1,'Amber light exposes TINTED + SWAPPED slips');
+else if(shot==='audit')preset(0,DIFFS.map(d=>d.id),4200,12,0,'All 12 slips pinned — ring audit');
 else preset(0,['cat','clock','cherry','lamp','teapot','menu'],1875,6,0,'✓ SWAPPED — the menu flipped to CLOSED  +300');
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();
  if(k==='h')hint();if(k==='z')lens=!lens;if(k==='p')paused=!paused;
