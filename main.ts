@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
-const nightTrainEntryTitle = 'The Dawn Conservatory — Who Swapped the Buffet? 6 carriages, 72 slips';
+const nightTrainEntryTitle = 'The Dollhouse Timetable — Who Swapped the Buffet? 18 dollhouses, 216 slips';
 console.log(`Handing in ${nightTrainEntryTitle}`);
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';

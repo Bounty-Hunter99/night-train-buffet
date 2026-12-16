@@ -17,9 +17,9 @@ for (let i = 0; i < diffs.length; i++) for (let j = i + 1; j < diffs.length; j++
 ok(18 * diffs.length === 216, 'claim 18 carriages x 12 = 216 slips');
 const types = [...new Set(diffs.map(d => d[2]))];
 ok(types.length === 6, '6 kinds of slip: ' + types.join(','));
-for (const s of ['THE BRASS TIMETABLE','Who swapped the buffet','LEFT','216 slips',
+for (const s of ['THE DOLLHOUSE TIMETABLE','Who swapped the buffet','LEFT','216 slips',
   'CONDUCTOR\'S LOG','SIX KINDS OF SLIP','WHO SWAPPED THE BUFFET','Mabel','Otto','Vera','Casper',
-  'DAYLIGHT','AMBER LANTERN','MOONLIGHT','PLATE A','PLATE B','Hint','Lens','STREAK'])
+  'DAYLIGHT','AMBER LANTERN','MOONLIGHT','HOUSE A','HOUSE B','Hint','Lens','STREAK'])
   ok(html.includes(s), 'UI has ' + s);
 for (const s of ['moon turned crescent','lamp went dark','clock jumped','menu flipped','bottle left the shelf',
   'teapot turned teal',"waiter's hat vanished",'cherry vanished','cat changed ends','third cup appeared',
