@@ -1,25 +1,31 @@
 <!doctype html><html><head><meta charset="utf-8">
-<title>The Midnight Timetable — Who Swapped the Buffet? 12 Carriages, 144 Slips</title>
+<title>The Midnight Timetable — Who Swapped the Buffet? 18 Carriages, 216 Slips</title>
 <style>body{margin:0;background:#120b1e;display:flex;align-items:center;justify-content:center;min-height:100vh}canvas{max-width:100vw;max-height:100vh;box-shadow:0 18px 70px #000}</style></head>
 <body><canvas id="c" width="1280" height="720"></canvas><script>
 "use strict";
 const cv=document.getElementById('c'),x=cv.getContext('2d');
 // ---- The Midnight Timetable: someone swapped the buffet during the tunnel.
-// 12 carriages x 12 slips = 144 differences, 6 kinds of change, 4 suspects,
+// 18 carriages x 12 slips = 216 differences, 6 kinds of change, 4 suspects,
 // 3 conductor-lantern lights. Every slip you pin is a clue against a passenger.
 const CARS=[
- {name:"Ember Viaduct",   wall:"#3b2138",wall2:"#241430",acc:"#e8a04c",cur:"#7a2e3e",out:"viaduct", sky:"#16204a"},
- {name:"Velvet Harbour",  wall:"#1f2c4a",wall2:"#121c34",acc:"#e88aa8",cur:"#274b6e",out:"harbour", sky:"#10263e"},
- {name:"Moonlit Forest",  wall:"#1d3833",wall2:"#10241f",acc:"#8fd9b5",cur:"#2e5a44",out:"forest",  sky:"#0e2a33"},
- {name:"Aurora Sidings",  wall:"#26304f",wall2:"#151d38",acc:"#7fe0d9",cur:"#3a4a7a",out:"aurora",  sky:"#0c1e3e"},
- {name:"Gilded Terminus", wall:"#40301c",wall2:"#281c0e",acc:"#f0c85a",cur:"#7a4a22",out:"terminus",sky:"#2a1e30"},
- {name:"Midnight Finale", wall:"#33204a",wall2:"#1e1232",acc:"#c89af0",cur:"#5a2e6e",out:"city",    sky:"#181038"},
- {name:"Copper Gorge",    wall:"#42281e",wall2:"#2a160e",acc:"#f0a868",cur:"#7a3a26",out:"viaduct", sky:"#1c1a3e"},
- {name:"Pearl Lagoon",    wall:"#1e3a44",wall2:"#10242e",acc:"#a8e0e8",cur:"#2e5a66",out:"harbour", sky:"#0e2a3a"},
- {name:"Pinewood Halt",   wall:"#26381e",wall2:"#16240f",acc:"#c8e08a",cur:"#445e2a",out:"forest",  sky:"#122a2a"},
- {name:"Violet Observatory", wall:"#2c2048",wall2:"#1a1230",acc:"#b8a8f0",cur:"#4a3672",out:"aurora",sky:"#141038"},
- {name:"Amber Junction",  wall:"#443418",wall2:"#2c200c",acc:"#ffd97a",cur:"#7a5a20",out:"terminus",sky:"#2e2030"},
- {name:"The Last Buffet", wall:"#3e1e34",wall2:"#260f20",acc:"#f09ac0",cur:"#6e2a52",out:"city",    sky:"#1c1030"}];
+ {name:"Ember Viaduct",   wall:"#5a2e4a",wall2:"#38203c",acc:"#ffb35c",cur:"#8a3550",out:"viaduct", sky:"#1e2c5e"},
+ {name:"Velvet Harbour",  wall:"#2e4470",wall2:"#1c2c50",acc:"#ffa8c0",cur:"#35608a",out:"harbour", sky:"#16365a"},
+ {name:"Moonlit Forest",  wall:"#28544a",wall2:"#183830",acc:"#a8ecc0",cur:"#3a7a5c",out:"forest",  sky:"#123c44"},
+ {name:"Aurora Sidings",  wall:"#36466e",wall2:"#222e52",acc:"#8ff0e4",cur:"#4a5e94",out:"aurora",  sky:"#122a54"},
+ {name:"Gilded Terminus", wall:"#5c4426",wall2:"#3c2a14",acc:"#ffd97a",cur:"#96602e",out:"terminus",sky:"#38284a"},
+ {name:"Midnight Finale", wall:"#4a2e66",wall2:"#2e1c48",acc:"#dcb0ff",cur:"#743c8a",out:"city",    sky:"#201848"},
+ {name:"Copper Gorge",    wall:"#5e3826",wall2:"#402216",acc:"#ffb078",cur:"#96482e",out:"viaduct", sky:"#262254"},
+ {name:"Pearl Lagoon",    wall:"#2a5462",wall2:"#1a3844",acc:"#b8f0f8",cur:"#3a7282",out:"harbour", sky:"#123a4e"},
+ {name:"Pinewood Halt",   wall:"#38542a",wall2:"#22381a",acc:"#dcf0a0",cur:"#5c7a3a",out:"forest",  sky:"#18383a"},
+ {name:"Violet Observatory", wall:"#3e2e66",wall2:"#281e4c",acc:"#cdb8ff",cur:"#5e4894",out:"aurora",sky:"#1c1854"},
+ {name:"Amber Junction",  wall:"#5e4a22",wall2:"#402e14",acc:"#ffe08a",cur:"#96702c",out:"terminus",sky:"#3e2c44"},
+ {name:"The Last Buffet", wall:"#542a44",wall2:"#381a2e",acc:"#ffa8cc",cur:"#843c66",out:"city",    sky:"#26184a"},,
+ {name:"Scarlet Arcade",  wall:"#5e2a3a",wall2:"#3e1a28",acc:"#ffb0a0",cur:"#84384e",out:"city",    sky:"#241448"},
+ {name:"Verdigris Quay",  wall:"#244e4a",wall2:"#16322e",acc:"#a0e8d8",cur:"#34665e",out:"harbour", sky:"#10324a"},
+ {name:"Honeycomb Halt",  wall:"#5e4c1e",wall2:"#3e3010",acc:"#ffe28a",cur:"#84682a",out:"forest",  sky:"#1c2a44"},
+ {name:"Indigo Observatory", wall:"#2c3466",wall2:"#1a2048",acc:"#a8c8ff",cur:"#424e8a",out:"aurora",sky:"#101c4e"},
+ {name:"Rosewood Terminus", wall:"#54302a",wall2:"#381e18",acc:"#ffc8a8",cur:"#7a463c",out:"terminus",sky:"#301e3e"},
+ {name:"The Conductor's Car", wall:"#3a2a5e",wall2:"#261a42",acc:"#ffd97a",cur:"#5e448a",out:"viaduct",sky:"#1a1444"}];
 const TYPES=["VANISHED","TINTED","TURNED","COUNTED","SWAPPED","MIRRORED"];
 const SUSPECTS=[
  {name:"Mabel", role:"the milliner", skin:"#f2c49b",hair:"#6a3a22",hat:"#c84a6e",cloth:"#7a2e4e"},
@@ -70,24 +76,24 @@ function brass(a,b,w,h){const g=x.createLinearGradient(a,b,a+w,b);
 function painterly(P,u){
  // v4: broken-colour brushwork + canvas weave, seeded so both panels match
  const r=rng(913);
- for(let i=0;i<900;i++){const bx=P.x+r()*P.w,by=P.y+r()*P.h,len=(14+r()*46)*u,
-  warm=r()>.42,a=.04+r()*.06;
+ for(let i=0;i<420;i++){const bx=P.x+r()*P.w,by=P.y+r()*P.h,len=(14+r()*46)*u,
+  warm=r()>.42,a=.025+r()*.04;
   x.strokeStyle=warm?`rgba(255,205,140,${a})`:`rgba(90,120,190,${a})`;
   x.lineWidth=(2.5+r()*5)*u;x.lineCap='round';x.beginPath();
   x.moveTo(bx,by);x.quadraticCurveTo(bx+len*.5,by+(r()-.5)*10*u,bx+len,by+(r()-.5)*14*u);x.stroke()}
- x.fillStyle='rgba(255,240,210,.035)';
+ x.fillStyle='rgba(255,240,210,.018)';
  for(let i=0;i<P.w;i+=4)x.fillRect(P.x+i,P.y,1,P.h);
- x.fillStyle='rgba(0,0,0,.05)';
+ x.fillStyle='rgba(0,0,0,.025)';
  for(let i=0;i<P.h;i+=4)x.fillRect(P.x,P.y+i,P.w,1);
  // warm light pools from the lamps, cool falloff at the edges
  [.095,.40,.68].forEach(f=>{const lx=P.x+f*P.w,ly=P.y+P.h*.20;
   const g=x.createRadialGradient(lx,ly,8,lx,ly,P.w*.30);
-  g.addColorStop(0,'rgba(255,205,130,.17)');g.addColorStop(1,'rgba(255,205,130,0)');
+  g.addColorStop(0,'rgba(255,205,130,.12)');g.addColorStop(1,'rgba(255,205,130,0)');
   x.fillStyle=g;x.fillRect(P.x,P.y,P.w,P.h)});
 }
 function landscape(P,c,alt){
  const X=f=>P.x+f*P.w,Y=f=>P.y+f*P.h,u=P.w/614;
- grad(P.x,P.y,P.w,P.h*.5,c.sky,'#060a1e');
+ grad(P.x,P.y,P.w,P.h*.5,shade(c.sky,34),'#0a1230');
  const r=rng(41);for(let i=0;i<70;i++){const sx=P.x+r()*P.w,sy=P.y+r()*P.h*.34;
   circ(sx,sy,r()*1.7+.5,`rgba(255,240,200,${.35+r()*.6})`)}
  // moon (diff: full -> crescent)
@@ -144,7 +150,7 @@ function landscape(P,c,alt){
 // ---------- the buffet car itself, drawn in layers ----------
 function windowUnit(P,c,alt,fx,fw){
  const X=f=>P.x+f*P.w,Y=f=>P.y+f*P.h,u=P.w/614;
- const wx=X(fx),wy=Y(.055),ww=fw*P.w,wh=P.h*.40;
+ const wx=X(fx),wy=Y(.045),ww=fw*P.w,wh=P.h*.44;
  // brass frame + arch
  x.save();rr(wx-7*u,wy-7*u,ww+14*u,wh+14*u,64*u);brass(wx-7*u,wy-7*u,ww+14*u,wh+14*u);x.fill();
  rr(wx,wy,ww,wh,58*u);x.clip();landscape(P,c,alt);
@@ -205,7 +211,7 @@ function plate(a,b,s,rim){shadow(a,b+s*.82,s*.9,s*.22,.3);
  const r=rng(9);x.fillStyle='rgba(255,255,255,.8)';
  for(let i=0;i<8;i++)circ(a+Math.cos(i/8*6.28)*s*.67,b+Math.sin(i/8*6.28)*s*.67,2.2,'rgba(255,255,255,.85)')}
 function waiter(P,c,alt){
- const X=f=>P.x+f*P.w,Y=f=>P.y+f*P.h,u=P.w/614*.72,wx=X(.615),wy=Y(.805);
+ const X=f=>P.x+f*P.w,Y=f=>P.y+f*P.h,u=P.w/614*.84,wx=X(.615),wy=Y(.805);
  shadow(wx,wy+8*u,58*u,13*u,.45);
  // legs + shoes
  x.fillStyle='#1c2438';x.fillRect(wx-27*u,wy-58*u,22*u,58*u);x.fillRect(wx+6*u,wy-58*u,22*u,58*u);
@@ -262,14 +268,14 @@ function waiter(P,c,alt){
  x.ellipse(wx+10*u,wy-180*u,11*u,3.6*u,.28,0,7);x.fill();
  x.strokeStyle='#a85a3a';x.lineWidth=3*u;x.beginPath();x.arc(wx,wy-176*u,10*u,.25,Math.PI-.25);x.stroke();
  if(!alt){ // chef hat (diff)
-  x.fillStyle='#fbf6ea';rr(wx-23*u,wy-252*u,46*u,24*u,5*u);x.fill();
-  circ(wx-16*u,wy-254*u,17*u,'#fbf6ea');circ(wx+16*u,wy-254*u,17*u,'#fbf6ea');circ(wx,wy-264*u,20*u,'#fffdf6');
+  x.fillStyle='#fbf6ea';rr(wx-20*u,wy-248*u,40*u,21*u,5*u);x.fill();
+  circ(wx-13*u,wy-250*u,14*u,'#fbf6ea');circ(wx+13*u,wy-250*u,14*u,'#fbf6ea');circ(wx,wy-258*u,16*u,'#fffdf6');
   x.strokeStyle='rgba(160,140,110,.55)';x.lineWidth=2*u;
   [-12,0,12].forEach(dx=>{x.beginPath();x.moveTo(wx+dx*u,wy-250*u);x.lineTo(wx+dx*u,wy-232*u);x.stroke()});
   x.fillStyle='rgba(0,0,0,.10)';x.fillRect(wx-23*u,wy-234*u,46*u,6*u)}
 }
 function cat(P,alt){
- const X=f=>P.x+f*P.w,Y=f=>P.y+f*P.h,u=P.w/614*.85;
+ const X=f=>P.x+f*P.w,Y=f=>P.y+f*P.h,u=P.w/614*.95;
  const cx=X(alt?.845:.885),cy=Y(.655),dir=alt?-1:1; // diff: changed ends
  shadow(cx,cy+26*u,48*u,10*u,.4);
  x.strokeStyle='#d97e2e';x.lineCap='round';x.lineWidth=12*u;x.beginPath();
@@ -307,7 +313,7 @@ function scene(P,alt){
  x.save();rr(P.x,P.y,P.w,P.h,16);x.clip();
  // wallpaper: gradient + damask diamonds + pinstripes
  grad(P.x,P.y,P.w,P.h*.74,c.wall,c.wall2);
- x.fillStyle='rgba(255,220,160,.07)';
+ x.fillStyle='rgba(255,220,160,.11)';
  for(let i=0;i<16;i++)for(let j=0;j<8;j++){const dx=X(.03+i*.062),dy=Y(.05+j*.088);
   x.beginPath();x.moveTo(dx,dy-7*u);x.lineTo(dx+5*u,dy);x.lineTo(dx,dy+7*u);x.lineTo(dx-5*u,dy);x.fill()}
  x.fillStyle='rgba(0,0,0,.16)';for(let i=0;i<8;i++)x.fillRect(X(i*.135),P.y,3,P.h*.74);
@@ -357,7 +363,7 @@ function scene(P,alt){
  for(let i=0;i<5;i++){x.fillRect(tx0+9*u,ty0+(30+i*13)*u,38*u,4*u);x.fillRect(tx0+56*u,ty0+(30+i*13)*u,14*u,4*u)}
  circ(tx0+39*u,ty0+8*u,4*u,'#c84a3a');
  // hanging lamps (diff: left one dark)
- lamp(P,c,.095,!alt);lamp(P,c,.40,true);lamp(P,c,.68,true);
+ lamp(P,c,.095,!alt);lamp(P,c,.40,true);lamp(P,c,.635,true);
  // shelf: plates left, jars centre, bottles right (diff: one bottle gone)
  const sy=Y(.475);shadow(P.x+P.w/2,sy+16*u,P.w*.46,9*u,.35);
  wood(X(.03),sy,P.w*.94,13*u,'#7a5230','#4a2e16');brass(X(.03),sy+11*u,P.w*.94,3.5*u);
@@ -409,7 +415,7 @@ function scene(P,alt){
  const tc=alt?'#1f8a8a':'#c23b2e';
  const tg2=x.createRadialGradient(tx-18*u,ty-16*u,8,tx,ty+8*u,58*u);
  tg2.addColorStop(0,shade(tc,52));tg2.addColorStop(.55,tc);tg2.addColorStop(1,shade(tc,-52));
- x.fillStyle=tg2;x.beginPath();x.ellipse(tx,ty+14*u,38*u,30*u,0,0,7);x.fill();
+ x.fillStyle=tg2;x.beginPath();x.ellipse(tx,ty+14*u,33*u,26*u,0,0,7);x.fill();
  x.beginPath();x.moveTo(tx-44*u,ty+2*u);x.quadraticCurveTo(tx-78*u,ty-16*u,tx-84*u,ty-38*u);
  x.quadraticCurveTo(tx-62*u,ty-30*u,tx-40*u,ty-22*u);x.closePath();x.fill();
  x.strokeStyle=tc;x.lineWidth=11*u;x.beginPath();x.arc(tx+52*u,ty+8*u,23*u,-1.25,1.25);x.stroke();
@@ -471,11 +477,11 @@ function scene(P,alt){
   const bx2=X(f),by2=Y(.745);
   shadow(bx2+52*u,by2+34*u,58*u,9*u,.45);
   const bg3=x.createLinearGradient(bx2,by2-30*u,bx2,by2+30*u);
-  bg3.addColorStop(0,shade(c.cur,34));bg3.addColorStop(1,shade(c.cur,-36));
+  bg3.addColorStop(0,shade(c.wall,18));bg3.addColorStop(1,shade(c.wall2,-14));
   x.fillStyle=bg3;rr(bx2,by2-30*u,104*u,60*u,16*u);x.fill();
   x.strokeStyle='rgba(255,220,160,.35)';x.lineWidth=2.2*u;
   for(let k=1;k<4;k++){x.beginPath();x.moveTo(bx2+k*26*u,by2-26*u);x.lineTo(bx2+k*26*u,by2+24*u);x.stroke()}
-  x.fillStyle=shade(c.cur,-52);rr(bx2-4*u,by2+18*u,112*u,20*u,9*u);x.fill();
+  x.fillStyle=shade(c.wall2,-24);rr(bx2-4*u,by2+18*u,112*u,20*u,9*u);x.fill();
   brass(bx2-4*u,by2+18*u,112*u,4*u);
   x.fillStyle='rgba(0,0,0,.35)';
   for(let r3=0;r3<2;r3++)for(let k2=0;k2<4;k2++)circ(bx2+16*u+k2*24*u,by2-14*u+r3*20*u,3.2*u,'rgba(0,0,0,.4)');
@@ -483,7 +489,27 @@ function scene(P,alt){
   x.beginPath();x.moveTo(bx2+4*u,by2-26*u);x.lineTo(bx2+100*u,by2-26*u);x.stroke();
   const bh=x.createLinearGradient(bx2,by2-30*u,bx2,by2+30*u);
   bh.addColorStop(0,'rgba(255,230,190,.20)');bh.addColorStop(.45,'rgba(255,230,190,0)');bh.addColorStop(1,'rgba(0,0,0,.28)');
-  x.fillStyle=bh;rr(bx2,by2-30*u,104*u,60*u,16*u);x.fill()});
+  x.fillStyle=bh;rr(bx2,by2-30*u,104*u,60*u,16*u);x.fill();
+  // a suspect passenger seated in each booth, reading / dozing (cast in scene)
+  const sus=SUSPECTS[(i+car)%4],hx3=bx2+52*u,hy3=by2-38*u;
+  x.fillStyle=sus.cloth;x.beginPath();x.moveTo(hx3-24*u,by2-8*u);
+  x.quadraticCurveTo(hx3,by2-30*u,hx3+24*u,by2-8*u);x.lineTo(hx3+24*u,by2+2*u);
+  x.lineTo(hx3-24*u,by2+2*u);x.closePath();x.fill();
+  x.fillStyle='#f6efe0';x.beginPath();x.moveTo(hx3-8*u,by2-20*u);x.lineTo(hx3+8*u,by2-20*u);
+  x.lineTo(hx3,by2-6*u);x.closePath();x.fill();
+  circ(hx3,hy3,17*u,sus.skin);
+  ell(hx3-9*u,hy3+5*u,4.5*u,3*u,'rgba(232,120,110,.5)');ell(hx3+9*u,hy3+5*u,4.5*u,3*u,'rgba(232,120,110,.5)');
+  x.fillStyle=sus.hair;x.beginPath();x.arc(hx3,hy3-3*u,17.5*u,Math.PI,0);x.fill();
+  x.fillRect(hx3-17*u,hy3-4*u,6*u,16*u);x.fillRect(hx3+11*u,hy3-4*u,6*u,16*u);
+  x.fillStyle=sus.hat;ell(hx3,hy3-14*u,21*u,5.5*u,sus.hat);
+  rr(hx3-13*u,hy3-29*u,26*u,16*u,5*u);x.fill();circ(hx3,hy3-21*u,4*u,'#f3d9a0');
+  [-6,6].forEach(o=>{ell(hx3+o*u,hy3+1*u,3.4*u,4.2*u,'#fff');circ(hx3+o*u,hy3+1.5*u,2.1*u,'#2e2018')});
+  x.strokeStyle='#a85a3a';x.lineWidth=2.2*u;x.beginPath();x.arc(hx3,hy3+7*u,6*u,.3,Math.PI-.3);x.stroke();
+  if(i%2){x.fillStyle='#f3ead2';x.save();x.translate(hx3+20*u,by2-14*u);x.rotate(-.18);
+   x.fillRect(-13*u,-17*u,26*u,34*u);x.fillStyle='rgba(90,58,28,.7)';
+   for(let k3=0;k3<5;k3++)x.fillRect(-9*u,-11*u+k3*6*u,18*u,2.6*u);x.restore()}
+  else{x.strokeStyle='#e8c87a';x.lineWidth=3*u;x.beginPath();
+   x.arc(hx3-22*u,by2-12*u,9*u,0,7);x.stroke();circ(hx3-22*u,by2-12*u,3*u,'#e8c87a')}});
  // checker floor tiles in perspective (foreground pattern, not empty boards)
  for(let r2=0;r2<3;r2++)for(let i2=0;i2<10;i2++){
   if((r2+i2)%2)continue;
@@ -494,14 +520,14 @@ function scene(P,alt){
  [.16,.50].forEach(f=>{const txx=X(f);shadow(txx,Y(.965),54*u,10*u,.5);
   x.fillStyle='#3a2412';x.fillRect(txx-6*u,Y(.875),12*u,P.h*.085);
   const cg2=x.createLinearGradient(txx-58*u,Y(.80),txx+58*u,Y(.90));
-  cg2.addColorStop(0,'#fbf6ea');cg2.addColorStop(1,'#d9cdb2');
+  cg2.addColorStop(0,'#efe3cc');cg2.addColorStop(1,'#c9b896');
   x.fillStyle=cg2;x.beginPath();x.moveTo(txx-50*u,Y(.822));
   x.quadraticCurveTo(txx,Y(.85),txx+50*u,Y(.822));x.lineTo(txx+38*u,Y(.905));
   x.quadraticCurveTo(txx,Y(.928),txx-38*u,Y(.905));x.closePath();x.fill();
   x.strokeStyle='rgba(160,130,90,.5)';x.lineWidth=2*u;
   [-34,-12,12,34].forEach(o=>{x.beginPath();x.moveTo(txx+o*u,Y(.83));
    x.quadraticCurveTo(txx+o*1.15*u,Y(.87),txx+o*u,Y(.905));x.stroke()});
-  ell(txx,Y(.82),50*u,11*u,'#fffdf6');
+  ell(txx,Y(.82),50*u,11*u,'#f6ecd6');
   x.fillStyle='rgba(200,74,94,.35)';
   for(let i3=-2;i3<=2;i3++)for(let j3=0;j3<2;j3++)circ(txx+i3*20*u,Y(.845+j3*.032),3*u,'rgba(200,74,94,.4)');
   ell(txx-26*u,Y(.808),17*u,6*u,'#e8e2d2');ell(txx+28*u,Y(.808),17*u,6*u,'#e8e2d2');
@@ -564,7 +590,7 @@ function scene(P,alt){
   x.strokeStyle='rgba(140,90,40,.8)';x.lineWidth=2.6*u;
   [-7,0,7].forEach(t=>{x.beginPath();x.moveTo(bbx+(o+t)*u,bby-18*u);x.lineTo(bbx+(o+t+4)*u,bby-8*u);x.stroke()})});
  // polished floor reflections under lamps + counter
- [.095,.40,.68].forEach(f=>{const rx=X(f);
+ [.095,.40,.635].forEach(f=>{const rx=X(f);
   const rg=x.createLinearGradient(rx,Y(.76),rx,Y(.99));
   rg.addColorStop(0,'rgba(255,205,120,.20)');rg.addColorStop(1,'rgba(255,205,120,0)');
   x.fillStyle=rg;x.beginPath();x.moveTo(rx-13*u,Y(.76));x.lineTo(rx+13*u,Y(.76));
@@ -582,7 +608,7 @@ function scene(P,alt){
  if(light===1){x.fillStyle='rgba(255,170,60,.16)';x.fillRect(P.x,P.y,P.w,P.h)}
  if(light===2){x.fillStyle='rgba(70,110,255,.20)';x.fillRect(P.x,P.y,P.w,P.h)}
  const vg=x.createRadialGradient(P.x+P.w/2,P.y+P.h/2,P.h*.34,P.x+P.w/2,P.y+P.h/2,P.w*.72);
- vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.42)');
+ vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.30)');
  x.fillStyle=vg;x.fillRect(P.x,P.y,P.w,P.h);
  const gr=rng(31);x.fillStyle='rgba(255,255,255,.05)';
  for(let i=0;i<260;i++)x.fillRect(P.x+gr()*P.w,P.y+gr()*P.h,1.6,1.6);
@@ -658,7 +684,13 @@ function metaStrip(){
   rr(bx,by,124,24,12);x.fillStyle=got===total?'rgba(46,154,74,.85)':'rgba(255,255,255,.10)';x.fill();
   x.strokeStyle='rgba(255,220,160,.4)';x.lineWidth=1.6;rr(bx,by,124,24,12);x.stroke();
   txt(t,bx+12,by+17,12,'#f3ead2','left');txt(got+'/'+total,bx+112,by+17,13,'#ffd94c','right')});
- txt('lantern light exposes kinds',548,y0+132,12,'#a894c8','left',false);
+ 
+ // route strip: all 12 carriages, current lit (scale claim made visible)
+ for(let i=0;i<18;i++){const rx=552+i*14.2;
+  if(i<17){x.strokeStyle='rgba(255,220,160,.4)';x.lineWidth=2.4;
+   x.beginPath();x.moveTo(rx+7,y0+124);x.lineTo(rx+14.2,y0+124);x.stroke()}
+  circ(rx,y0+124,i===car?6.4:3.8,i===car?'#ffd94c':i<car?'#2e9a4a':'rgba(255,255,255,.28)');
+  if(i===car)txt(String(i+1),rx,y0+135,10,'#2a1808')}
  // suspects (right): portrait cards + clue pips, cleared get a red X
  txt('WHO SWAPPED THE BUFFET?',830,y0+24,15,'#ffd94c','left');
  const counts=[0,1,2,3].map(clueCount),maxC=Math.max(...counts);
@@ -679,8 +711,8 @@ function draw(){
  x.fillStyle='rgba(255,220,160,.07)';for(let i=0;i<40;i++)x.fillRect(i*32,0,2,86);
  brass(0,82,1280,4);
  txt('✦ THE MIDNIGHT TIMETABLE',22,36,29,'#f3d9a0','left');
- txt('Who swapped the buffet? · 12 carriages · 144 slips · 4 suspects',24,58,15,'#b8a8d9','left',false);
- txt(c.name+' — carriage '+(car+1)+' of 12',24,76,13.5,c.acc,'left');
+ txt('Who swapped the buffet? · 18 carriages · 216 slips · 4 suspects',24,58,15,'#b8a8d9','left',false);
+ txt(c.name+' — carriage '+(car+1)+' of 18',24,76,13.5,c.acc,'left');
  // ticket counter
  const left=12-found.size,secs=Math.floor((Date.now()-t0)/1000);
  const time=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
@@ -740,7 +772,7 @@ function pick(mx,my){
   if(i===0)hint();if(i===1)lens=!lens;if(i===2)paused=!paused;
   if(i===3)goto(car);if(i===4)sound=!sound;return}
  if(my>56&&my<82&&mx>=336&&mx<510){light=Math.floor((mx-336)/58);beep(520);return}
- if(my>586&&mx<520&&found.size===12)goto((car+1)%12);
+ if(my>586&&mx<520&&found.size===12)goto((car+1)%18);
 }
 function hint(){if(hints<=0){toast='No hints left — try the lantern lights';return}
  const d=DIFFS.find(d=>!found.has(d.id));if(!d)return;
@@ -762,7 +794,7 @@ else if(shot==='solved')preset(11,DIFFS.slice(0,11).map(d=>d.id),3980,11,1,'🪔
 else preset(0,['cat','clock','cherry','lamp','teapot','menu'],1875,6,0,'✓ SWAPPED — the menu flipped to CLOSED  +300');
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();
  if(k==='h')hint();if(k==='z')lens=!lens;if(k==='p')paused=!paused;
- if(k==='r')goto(car);if(k==='n')goto((car+1)%12);if(k==='m')sound=!sound;
+ if(k==='r')goto(car);if(k==='n')goto((car+1)%18);if(k==='m')sound=!sound;
  if(k==='l')light=(light+1)%3});
 draw();
 </script></body></html>
